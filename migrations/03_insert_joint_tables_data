@@ -1,0 +1,26 @@
+USE book_tracker;
+INSERT INTO author_book (author_id, book_id) VALUE
+    ((SELECT author_id FROM authors WHERE author_name="J.K.Rowling"),
+    (SELECT book_id FROM books WHERE book_title="Harry Potter and the Philosopher's Stone")),
+    ((SELECT author_id FROM authors WHERE author_name="Jane Austen"),
+    (SELECT book_id FROM books WHERE book_title="Pride and Prejudice")),
+    ((SELECT author_id FROM authors WHERE author_name="Stephen King"),
+    (SELECT book_id FROM books WHERE book_title="It")),
+    ((SELECT author_id FROM authors WHERE author_name="Diana Wynne Jones"),
+    (SELECT book_id FROM books WHERE book_title="Howl's Moving Castle"));
+
+
+INSERT INTO book_genre (book_id, genre_id) VALUE
+    ((SELECT book_id FROM books WHERE book_title="Harry Potter and the Philosopher's Stone"),
+    (SELECT genre_id FROM genres WHERE genre_name="Young Adult")),
+    ((SELECT book_id FROM books WHERE book_title="Harry Potter and the Philosopher's Stone"),
+    (SELECT genre_id FROM genres WHERE genre_name="Fantasy")),
+    ((SELECT book_id FROM books WHERE book_title="Pride and Prejudice"),
+    (SELECT genre_id FROM genres WHERE genre_name="Romance")),
+    ((SELECT book_id FROM books WHERE book_title="It"),
+    (SELECT genre_id FROM genres WHERE genre_name="Horror")),
+    ((SELECT book_id FROM books WHERE book_title="Howl's Moving Castle"),
+    (SELECT genre_id FROM genres WHERE genre_name="Fantasy")),
+    ((SELECT book_id FROM books WHERE book_title="Howl's Moving Castle"),
+    (SELECT genre_id FROM genres WHERE genre_name="Romance"));
+

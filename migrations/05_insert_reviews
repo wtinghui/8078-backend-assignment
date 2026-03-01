@@ -1,0 +1,15 @@
+USE book_tracker;
+
+INSERT INTO reviews(book_id, user_id, ratings, reviews, date_created, last_modified) VALUE
+    ((SELECT book_id FROM books WHERE book_title="Harry Potter and the Philosopher's Stone"),
+    (SELECT user_id FROM users WHERE username="hannah.haze"),
+    5.0, "Magical and immersive.","2026-02-28 13:00:00","2026-02-28 13:00:00"
+    ),
+    ((SELECT book_id FROM books WHERE book_title="Harry Potter and the Philosopher's Stone"),
+    (SELECT user_id FROM users WHERE username="ryanverse"),
+    4.0, "An enjoyable read that sparks the imagination from start to finish.","2026-02-28 13:00:00","2026-02-28 13:00:00"
+    ),
+    ((SELECT book_id FROM books WHERE book_title="It"),
+    (SELECT user_id FROM users WHERE username="sophiecloud"),
+    3.0, "Terrifying.","2026-02-28 13:00:00","2026-02-28 13:00:00"
+    );

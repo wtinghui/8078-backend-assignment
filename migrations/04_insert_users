@@ -1,0 +1,7 @@
+
+USE book_tracker;
+
+INSERT INTO users(username, email, date_of_birth) VALUE 
+    ("hannah.haze","hannah@example.com","1985-04-18"),
+    ("ryanverse","ryan@example.com","1992-09-27"),
+    ("sophiecloud","sophie@example.com","1998-12-05");

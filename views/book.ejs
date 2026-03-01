@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%= bookDetails.book_title %>
+    </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body class="mt-3">
+
+    <div class="container">
+        <div class="row">
+            <div class="col-7">
+                <h3>
+                    <%= bookDetails.book_title %>
+                </h3>
+            </div>
+            <div class="col d-flex justify-content-end me-2">
+                <button class="btn btn-primary my-2">
+                    <a href="/book/<%=bookDetails.book_id%>/create-review" class="text-decoration-none text-white">Write
+                        a review</a>
+                </button>
+            </div>
+        </div>
+
+        <div>by: <%=bookDetails.authors%>
+        </div>
+
+        <div>Genres: </div>
+        <p>
+            <%= bookDetails.book_description %>
+        </p>
+
+        <h4>All Reviews (<%= reviews.length %>)</h4>
+        <form class="form-control">
+            <div class="my-2" name="reviewSearchBar">
+                <label class="form-label">Search by: </label>
+                <input type="text" id="searchReviews" class="form-control">
+            </div>
+            <div class="my-2" name="reviewSort">
+                <label class="form-label">Sort by: </label>
+                <select class="form-select" label="Sort by:">
+                    <option value="recent" selected>Most Recent</option>
+                    <option value="oldest">Oldest</option>
+                </select>
+            </div>
+            <div class="my-2">
+                <label class="form-label"> Ratings: </label>
+                <div class="form-check">
+                    <input type="radio" name="starRating" value="1" id="1star">
+                    <label for="1star"> 0 - 1 star</label>
+                </div>
+                <div class="form-check">
+                    <input type="radio" name="starRating" value="1" id="2star">
+                    <label for="2star"> >1 - 2 stars</label>
+                </div>
+                <div class="form-check">
+                    <input type="radio" name="starRating" value="1" id="3star">
+                    <label for="3star"> >2 - 3 stars</label>
+                </div>
+                <div class="form-check">
+                    <input type="radio" name="starRating" value="1" id="4star">
+                    <label for="4star"> >3 - 4 stars</label>
+                </div>
+                <div class="form-check">
+                    <input type="radio" name="starRating" value="1" id="5star">
+                    <label for="5star"> >4 - 5 stars</label>
+                </div>
+            </div>
+            <div class="d-flex justify-content-end">
+                <button type="submit" class="btn btn-primary">Search</button>
+            </div>
+        </form>
+
+        <% for (let review of reviews) {%>
+            <div class="my-3 p-3 border">
+                <div class="row">
+                    <div class="col">
+                        <%=review.username ? review.username : "Anonymous" %>
+                    </div>
+                    <div class="col-9">
+                        <%=review.ratings%> stars
+                    </div>
+                    <div class="col">
+                        <% if (!review.username) { %>
+                            <a href="/books/<%= bookDetails.book_id %>/reviews/<%= review.review_id %>/edit"
+                                class="me-2">Edit</a>
+                            <a href="/books/<%= bookDetails.book_id %>/reviews/<%= review.review_id %>/delete"
+                                class="me-2">Delete</a>
+                        <% } %>
+                    </div>
+                </div>
+                <div>
+                    <%=review.reviews %>
+                </div>
+                <div class="text-secondary mt-1"> Last modified: <%= review.duration %>
+                </div>
+            </div>
+            <%} %>
+</body>
+
+</html>

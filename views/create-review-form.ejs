@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Review</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+
+</head>
+<body>
+    <div class="container my-3">
+        <h3>New Book Review</h3>
+        <form method="post" class="form-control">
+            <%- include ("review-form", {
+                reviewDetails
+            }) %>
+            <input type="submit" class="btn btn-primary my-2">
+        </form>
+    </div>
+
+    
+</body>
+</html>

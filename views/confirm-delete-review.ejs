@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Alert</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+</head>
+<body>
+    <div class="container my-3">
+        <h3>Delete Book Review</h3>
+        <form method="POST">
+            <div class="alert alert-danger"> 
+                Are you sure you want to delete your review for '<%=deleteDetails.book_title%>'?
+            </div>
+            <a href="/books/<%=deleteDetails.book_id%>" class="btn btn-secondary text-decoration-none">Cancel</a>
+            <input type="submit" value="Delete" class="btn btn-danger">
+        </form>
+        
+    </div>
+    
+</body>
+</html>

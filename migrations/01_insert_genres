@@ -1,0 +1,8 @@
+USE book_tracker;
+
+INSERT INTO genres (genre_name) VALUE
+    ("Young Adult"),
+    ("Fantasy"),
+    ("Horror"),
+    ("Mystery/Thriller"),
+    ("Romance");

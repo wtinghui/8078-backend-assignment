@@ -1,0 +1,19 @@
+USE book_tracker;
+
+INSERT INTO authors(author_name) VALUE
+    ("J.K.Rowling"),
+    ("Jane Austen"),
+    ("Stephen King"),
+    ("Diana Wynne Jones");
+
+INSERT INTO books(book_title, book_description) VALUES
+    ("Harry Potter and the Philosopher's Stone",
+    "A young boy discovers that he is a wizard and begins his journey at Hogwarts School of Witchcraft and Wizardry, where he uncovers secrets about his past and his connection to a dark force."),
+    ("Pride and Prejudice",
+    "A witty and heartfelt story about love, misunderstandings, and social class, centered on the strong-willed Elizabeth Bennet and the reserved Mr. Darcy."),
+    ("It",
+    "A group of children face a terrifying, shape-shifting clown that haunts their town and feeds on fear."),
+    ("Howl's Moving Castle",
+    "A young woman cursed with an old body seeks refuge in a wandering castle owned by a dramatic wizard, leading to a whimsical adventure filled with magic and humor.");
+
+

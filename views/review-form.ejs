@@ -1,0 +1,25 @@
+<div>
+    <label for="bookTitle" class="form-label my-2"> Book Title: </label>
+    <input type="text" class="form-control" name="bookTitle" value="<%=reviewDetails?.book_title %>" disabled>
+</div>
+<div>
+    <label for="authors" class="form-label my-2">Authors: </label>
+    <input type="text" class="form-control" name="authors" value="<%=reviewDetails?.authors %>" disabled>
+</div>
+<div>
+    <div>
+        <label for="ratings" class="form-label my-2">Ratings: </label>
+    </div>
+    <div class="form-check-inline">
+        <label>0</label>
+        <% for (let i=1; i<11;i++){ %>
+            <input type="radio" name="ratings" value="<%= i*0.5 %>" <%= (i*0.5===reviewDetails?.ratings) ? "checked": null %>>
+        <%} %>
+        <label>5</label>
+    </div>
+</div>
+<div>
+    <label for="review" class="form-label my-2">Review: </label>
+    <textarea rows="5" class="form-control" name="review"><%= reviewDetails?.reviews%></textarea>
+    <!-- <input type="text" class="form-control text-start text-justify" style="height:200px" name="review" value="<%=reviewDetails?.reviews %>"> -->
+</div>
