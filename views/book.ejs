@@ -22,7 +22,7 @@
             </div>
             <div class="col d-flex justify-content-end me-2">
                 <button class="btn btn-primary my-2">
-                    <a href="/book/<%=bookDetails.book_id%>/create-review" class="text-decoration-none text-white">Write
+                    <a href="/books/<%=bookDetails.book_id%>/create-review" class="text-decoration-none text-white">Write
                         a review</a>
                 </button>
             </div>
@@ -31,49 +31,59 @@
         <div>by: <%=bookDetails.authors%>
         </div>
 
-        <div>Genres: </div>
+        <div class="d-flex">
+            <% for (let genre of bookDetails.genres.split(",")) {%>
+                <div class="badge text-bg-primary me-2 my-2">
+                    <%=genre %>
+                </div>
+            <% } %>
+        </div>
         <p>
             <%= bookDetails.book_description %>
         </p>
 
         <h4>All Reviews (<%= reviews.length %>)</h4>
-        <form class="form-control">
+        <form class="form-control" method="GET">
             <div class="my-2" name="reviewSearchBar">
                 <label class="form-label">Search by: </label>
-                <input type="text" id="searchReviews" class="form-control">
+                <input type="text" class="form-control" name="search_terms" value="<%= searchParams.search_terms || '' %>" >
             </div>
             <div class="my-2" name="reviewSort">
                 <label class="form-label">Sort by: </label>
-                <select class="form-select" label="Sort by:">
-                    <option value="recent" selected>Most Recent</option>
-                    <option value="oldest">Oldest</option>
+                <select class="form-select" label="Sort by:" name="sort_by">
+                    <option value="DESC" <%=searchParams.sort_by == "ASC" ? '':'selected' %>>Most Recent</option>
+                    <option value="ASC" <%=searchParams.sort_by == "ASC" ? 'selected' :'' %>>Oldest</option>
                 </select>
             </div>
             <div class="my-2">
                 <label class="form-label"> Ratings: </label>
                 <div class="form-check">
-                    <input type="radio" name="starRating" value="1" id="1star">
+                    <input type="radio" name="star_rating" value="0" id="all" <%= searchParams.star_rating ? (searchParams.star_rating == 0 ? "checked" : "") :"checked" %> >
+                    <label for="all"> All </label>
+                </div>
+                <div class="form-check">
+                    <input type="radio" name="star_rating" value="1" id="1star" <%= searchParams.star_rating == 1 ? "checked" : "" %> >
                     <label for="1star"> 0 - 1 star</label>
                 </div>
                 <div class="form-check">
-                    <input type="radio" name="starRating" value="1" id="2star">
+                    <input type="radio" name="star_rating" value="2" id="2star" <%= searchParams.star_rating == 2 ? "checked" : "" %>>
                     <label for="2star"> >1 - 2 stars</label>
                 </div>
                 <div class="form-check">
-                    <input type="radio" name="starRating" value="1" id="3star">
+                    <input type="radio" name="star_rating" value="3" id="3star" <%= searchParams.star_rating == 3 ? "checked" : "" %>>
                     <label for="3star"> >2 - 3 stars</label>
                 </div>
                 <div class="form-check">
-                    <input type="radio" name="starRating" value="1" id="4star">
+                    <input type="radio" name="star_rating" value="4" id="4star" <%= searchParams.star_rating == 4 ? "checked" : "" %>>
                     <label for="4star"> >3 - 4 stars</label>
                 </div>
                 <div class="form-check">
-                    <input type="radio" name="starRating" value="1" id="5star">
+                    <input type="radio" name="star_rating" value="5" id="5star" <%= searchParams.star_rating == 5 ? "checked" : "" %>>
                     <label for="5star"> >4 - 5 stars</label>
                 </div>
             </div>
             <div class="d-flex justify-content-end">
-                <button type="submit" class="btn btn-primary">Search</button>
+                <button type="submit" class="btn btn-primary mb-2 me-2">Search</button>
             </div>
         </form>
 
@@ -98,7 +108,7 @@
                 <div>
                     <%=review.reviews %>
                 </div>
-                <div class="text-secondary mt-1"> Last modified: <%= review.duration %>
+                <div class="text-secondary mt-1"> Last modified: <%= review.duration <24? review.duration + "h ago" : Math.floor(review.duration/24) + " day ago" %>
                 </div>
             </div>
             <%} %>

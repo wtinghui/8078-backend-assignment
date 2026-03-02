@@ -51,7 +51,12 @@ app.get("/", async function (req, res) {
 })
 
 app.get("/books/:bookId", async function (req, res) {
-    const bookId = req.params.bookId;
+
+    // const searchTerms=req.query.search_terms;
+    // const sortBy=req.query.sort_by;
+    // const starRating=req.query.star_rating;
+
+    // console.log(searchTerms, sortBy, starRating)
 
     const bookDetailsQuery = `SELECT books.book_id, book_title, book_description, GROUP_CONCAT(DISTINCT(author_name)) AS authors, GROUP_CONCAT(DISTINCT(genre_name)) AS genres FROM books 
                     JOIN author_book ON books.book_id = author_book.book_id
@@ -60,18 +65,44 @@ app.get("/books/:bookId", async function (req, res) {
                     JOIN genres ON book_genre.genre_id = genres.genre_id
                     WHERE books.book_id = ?`;
 
-    const [rows] = await dbConnection.execute(bookDetailsQuery, [bookId]);
+    const [rows] = await dbConnection.execute(bookDetailsQuery,[req.params.bookId]);
     const bookDetails = rows[0];
 
     const bookReviewsQuery = `SELECT review_id, username, ratings, reviews, TIMESTAMPDIFF(HOUR, last_modified, NOW()) AS duration FROM reviews 
                             LEFT JOIN users ON reviews.user_id = users.user_id
-                            WHERE book_id =?
-                            ORDER BY last_modified DESC`;
-    const [reviews] = await dbConnection.execute(bookReviewsQuery, [bookId]);
+                            WHERE book_id =? `;
+
+    let addOn="";
+    let bindings = [req.params.bookId];
+
+    if (req.query.search_terms) {
+        const searchTerms = req.query.search_terms;
+        addOn+='AND reviews.reviews LIKE ? ';
+        bindings.push("%" + searchTerms + "%");
+    }
+
+    if (parseFloat(req.query.star_rating)>0){
+        const starRating = req.query.star_rating;
+        if (starRating =="1"){
+            addOn += 'AND reviews.ratings >= ? AND reviews.ratings <= ? ';
+            bindings.push(parseFloat(starRating)-1,parseFloat(starRating));
+        } else {
+            addOn +='AND reviews.ratings > ? AND reviews.ratings <= ? ';
+            bindings.push (parseFloat(starRating)-1,parseFloat(starRating));
+        }
+    };
+    
+    const sortBy = "last_modified";
+    const sortOrder = req.query.sort_by ? req.query.sort_by : "DESC"
+    addOn+=`ORDER BY ${sortBy} ${sortOrder}`
+
+    updatedQuery= bookReviewsQuery + addOn;
+    const [reviews] = await dbConnection.execute(updatedQuery, bindings);
 
     res.render("book", {
         bookDetails,
-        reviews
+        reviews,
+    "searchParams":req.query?{...req.query}:''
     });
 });
 
